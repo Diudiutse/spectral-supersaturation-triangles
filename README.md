@@ -8,7 +8,7 @@ This paper proves **Conjecture 6.1 of Yongtao Li, Lihua Feng, and Yuejian Peng**
 
 Let $G$ be a finite simple graph with $m$ edges and adjacency spectral radius $\lambda(G)>\sqrt{m}$. If no vertex belongs to every triangle of $G$, the conjecture asks whether the number of triangles satisfies $t(G)\ge \sqrt{m}-O(1)$.
 
-We prove the stronger bound $t(G)\ge \lambda(G)-C>\sqrt{m}-C$ with the explicit absolute constant $C=\binom{100000005}{6}+10$.
+We prove the stronger bound $t(G)\ge \lambda(G)-1>\sqrt{m}-1$.
 
 ## Manuscript
 
