@@ -5,6 +5,10 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
 \usepackage[margin=1.05in]{geometry}
+\newcommand{\newclaim}[2]{\par\medskip\noindent
+  {\bfseries\boldmath Claim #1. #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\claimdone}[1]{This proves Claim~#1.}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -125,6 +129,10 @@ is no vertex contained in all triangles of $G$, then $G$ contains
 at least $\sqrt m-O(1)$ triangles.
 \end{conjecture}
 
+Here, the condition that no vertex belongs to every triangle
+means that the vertex sets of all triangles of \(G\) have empty intersection.
+In particular, \(G\) contains at least two triangles.
+
 In this paper, we prove a stronger version of
 Conjecture~\ref{conj:LFP}.
 
@@ -169,7 +177,7 @@ $\lambda(G)=\sqrt m$ and determines the structure of $G$ up to isolated vertices
 \begingroup
 \allowdisplaybreaks[2]
 
-Write \(V=V(G)\), let \(\mathcal K\) be the set of triangles of \(G\), and
+Write \(V=V(G)\) and \(\lambda=\lambda(G)\), let \(\mathcal K\) be the set of triangles of \(G\), and
 write \(t=|\mathcal K|\). We regard each triangle as a three-element
 vertex set. Let \(B(\tau)=\binom{\tau}{2}\) and let
 \(E_\triangle=\bigcup_{\tau\in\mathcal K}B(\tau)\) be the set of edges
@@ -183,9 +191,8 @@ Let \(\mathcal{T}(G)\) be the \emph{triangle graph} of \(G\) \cite{lbt-triangle-
                  B(\sigma)\cap B(\tau)\ne\varnothing\bigr\}.
 \]
 Thus two distinct vertices of \(\mathcal{T}(G)\) are adjacent when their triangles
-share an edge of \(G\). The Perron estimates will show that \(\mathcal{T}(G)\) is
-connected in a counterexample. The next lemma gives the cut bound
-we will use once \(\mathcal{T}(G)\) is connected.
+share an edge of \(G\). The following lemma will be used to rule out the case where
+\(\mathcal T(G)\) is connected.
 
 \begin{lemma}\label{lem:cut}
 Suppose that \(\mathcal K\ne\varnothing\), that \(\mathcal{T}(G)\) is connected,
@@ -263,6 +270,7 @@ inequality in the following calculation:
 \end{align}
 
 For this calculation, write \(p_A=\sum_{w\in A}p_w\) for \(A\subseteq V\).
+In particular, we write \(p_{\{v\}}=p_v\) for each \(v\in V\).
 \begin{align}
  \sum_{w\in V}p_w\binom{\lvert\tau\cap N_w\rvert}2
  &=\sum_{w\in V}\sum_{\{u,v\}\in\binom{\tau\cap N_w}{2}}p_w
@@ -305,7 +313,8 @@ triangle, \(\mathcal K\ne\varnothing\), so \(\lambda\ge\sqrt m>1\).
 Suppose that \(t\le \lambda-1\).
 
 For each edge \(f=\{u,v\}\), put \(\beta_f=1-p_u-p_v\) and
-\(\Delta=\sum_{f\in E_\triangle}\beta_f\). We first show \(\Delta\le0\).
+\(\Omega=\sum_{f\in E_\triangle}\beta_f\).
+\newclaim{1}{$\Omega\le0$.}
 \begin{align}
  \beta_f
  &=1-p_u-p_v\notag\\
@@ -322,7 +331,7 @@ If \(f\notin E_\triangle\), then \(f\not\subseteq N_w\) for every \(w\in V\).
 Hence \(\beta_f\ge0\) by \eqref{eq:signed-edge}.
 
 \begin{align}
- \Delta
+ \Omega
  &=\sum_{f\in E(G)}\beta_f
    -\sum_{f\in E(G)\setminus E_\triangle}\beta_f\notag\\
  &\le\sum_{f\in E(G)}\beta_f
@@ -340,30 +349,32 @@ Hence \(\beta_f\ge0\) by \eqref{eq:signed-edge}.
  &\le0.
    \why{\(\lambda\ge\sqrt m\)}\label{eq:negative}
 \end{align}
+\claimdone{1}
 
-Let \(\mathcal C\) be the family of vertex sets of the connected
-components of \(\mathcal{T}(G)\), and put \(h=|\mathcal C|\). For \(\mathcal D\in\mathcal C\)
-write \(V(\mathcal D)=\bigcup_{\tau\in\mathcal D}\tau\) and
-\(E(\mathcal D)=\bigcup_{\tau\in\mathcal D}B(\tau)\).
+Let \(C_1,\ldots,C_h\) be the connected components of
+\(\mathcal T(G)\), each identified with its vertex set. For each
+\(i\in[h]=\{1,\ldots,h\}\), put
+\[
+ V_i=\bigcup_{\tau\in C_i}\tau,\qquad
+ E_i=\bigcup_{\tau\in C_i}B(\tau).
+\]
 Any two distinct triangles containing the same edge of \(G\) are
 adjacent in \(\mathcal{T}(G)\), so they lie in the same component of \(\mathcal{T}(G)\).
-Thus the sets \(E(\mathcal D)\) partition \(E_\triangle\).
+Thus the sets \(E_1,\ldots,E_h\) partition \(E_\triangle\).
 Define
 \[
  \begin{gathered}
  n_w=|E_\triangle[N_w]|,\qquad o_w=|E_\triangle[O_w]|,\qquad
- k_w=\sum_{\mathcal D\in\mathcal C}\ind{w\in V(\mathcal D)},\\
+ k_w=\sum_{i=1}^{h}\ind{w\in V_i},\\
  \Phi=\sum_{w\in V}r_w(n_w+k_w),\qquad
  \Psi=\sum_{w\in V}r_w(o_w+k_w).
  \end{gathered}
 \]
-We will show \(\Phi+\Delta=\Psi\), \(h\le \Psi\), and \(\lambda \Phi+\Delta\le h+2t\).
-Together with \eqref{eq:negative}, these imply \(h\le \Psi\le\Phi\le 2\).
-
+\newclaim{2}{$\Phi+\Omega=\Psi$ and $h\le\Psi\le\Phi$.}
 To prove the identity, sum \eqref{eq:signed-edge} over \(E_\triangle\)
 and exchange the two sums:
 \begin{align}
- \Delta
+ \Omega
  &=\sum_{w\in V}r_w\left(
        \sum_{f\in E_\triangle}\ind{f\subseteq O_w}
       -\sum_{f\in E_\triangle}\ind{f\subseteq N_w}\right)
@@ -372,43 +383,45 @@ and exchange the two sums:
       \why{restrict the two edge sums}
  \label{eq:side-difference}
 \end{align}
-Adding \eqref{eq:side-difference} to \(\Phi\) gives \(\Phi+\Delta=\Psi\).
+Adding \eqref{eq:side-difference} to \(\Phi\) gives \(\Phi+\Omega=\Psi\).
 
-For the bound \(h\le \Psi\), fix \(w\in V\) and \(\mathcal D\in\mathcal C\).
+For the bound \(h\le \Psi\), fix \(w\in V\) and \(i\in[h]\).
 It is clear that
 \[
- E(\mathcal D)[N_w]\ne\varnothing \implies w\in V(\mathcal D),
+ E_i[N_w]\ne\varnothing \implies w\in V_i,
  \qquad
- E(\mathcal D)[N_w]=\varnothing \implies \lvert E(\mathcal D)[O_w]\rvert\ge1.
+ E_i[N_w]=\varnothing \implies \lvert E_i[O_w]\rvert\ge1.
 \]
 Thus
 \begin{align*}
- 1&=\ind{w\in V(\mathcal D)}+\ind{w\notin V(\mathcal D)}
+ 1&=\ind{w\in V_i}+\ind{w\notin V_i}
      \why{complementary events}\\
-  &\le\ind{w\in V(\mathcal D)}+\ind{E(\mathcal D)[N_w]=\varnothing}
+  &\le\ind{w\in V_i}+\ind{E_i[N_w]=\varnothing}
      \why{by contraposition of the first implication}\\
-  &\le\ind{w\in V(\mathcal D)}+\lvert E(\mathcal D)[O_w]\rvert
+  &\le\ind{w\in V_i}+\lvert E_i[O_w]\rvert
      \why{by the second implication}\\
-  &=\ind{w\in V(\mathcal D)}+\sum_{f\in E(\mathcal D)[O_w]}1.
+  &=\ind{w\in V_i}+\sum_{f\in E_i[O_w]}1.
 \end{align*}
 Summing over the components gives
 \begin{align}
- h&=\sum_{\mathcal D\in\mathcal C}1\notag\\
-  &\le\sum_{\mathcal D\in\mathcal C}\ind{w\in V(\mathcal D)}
-       +\sum_{\mathcal D\in\mathcal C}\sum_{f\in E(\mathcal D)[O_w]}1
+ h&=\sum_{i=1}^{h}1\notag\\
+  &\le\sum_{i=1}^{h}\ind{w\in V_i}
+       +\sum_{i=1}^{h}\sum_{f\in E_i[O_w]}1
        \why{sum the preceding bound}\notag\\
   &=k_w+\sum_{f\in E_\triangle[O_w]}1
-       \why{\(\{E(\mathcal D):\mathcal D\in\mathcal C\}\) partitions \(E_\triangle\)}\notag\\
+       \why{\(\{E_i:i\in[h]\}\) partitions \(E_\triangle\)}\notag\\
   &=k_w+o_w.\label{eq:component-pointwise}
 \end{align}
 Since \(r_w\ge0\) and \(\sum_w r_w=1\), averaging gives
 \[
  h=\sum_{w\in V}r_wh\le\sum_{w\in V}r_w(k_w+o_w)=\Psi.
 \]
+By Claim~1, \(\Psi=\Phi+\Omega\le\Phi\). \claimdone{2}
 
-It remains to bound \(\lambda \Phi+\Delta\). We will express it as a sum of
-component contributions and show that a component \(\mathcal D\)
-contributes at most \(1+2|\mathcal D|\).
+\newclaim{3}{$\lambda\Phi+\Omega\le h+2t$.}
+We will express $\lambda\Phi+\Omega$ as a sum of
+component contributions and show that a component \(C_i\)
+contributes at most \(1+2|C_i|\).
 \begin{align}
  \sum_{w\in V}p_wn_w
  &=\sum_{w\in V}p_w\lvert E_\triangle[N_w]\rvert
@@ -420,94 +433,132 @@ contributes at most \(1+2|\mathcal D|\).
  &=\sum_{\tau\in\mathcal K}\sum_{w\in\tau}p_w
      =\sum_{\tau\in\mathcal K}s_\tau, \label{eq:pj}\\
  \sum_{w\in V}p_wk_w
- &=\sum_{w\in V}\sum_{\mathcal D\in\mathcal C}p_w\ind{w\in V(\mathcal D)}
+ &=\sum_{w\in V}\sum_{i=1}^{h}p_w\ind{w\in V_i}
      \notag\\
- &=\sum_{\mathcal D\in\mathcal C}\sum_{w\in V}p_w\ind{w\in V(\mathcal D)}
+ &=\sum_{i=1}^{h}\sum_{w\in V}p_w\ind{w\in V_i}
      \why{exchange the sums}\notag\\
- &=\sum_{\mathcal D\in\mathcal C}\sum_{w\in V(\mathcal D)}p_w.
+ &=\sum_{i=1}^{h}\sum_{w\in V_i}p_w.
      \why{restrict the vertex sum} \label{eq:pk}
 \end{align}
 Using \(p_w=\lambda r_w\), \eqref{eq:pj}, \eqref{eq:pk}, and the edge
 partition, we obtain
 \begin{equation}\label{eq:components}
- \lambda \Phi+\Delta=\sum_{\mathcal D\in\mathcal C}
- \left(\sum_{\tau\in\mathcal D}s_\tau+
-       \sum_{v\in V(\mathcal D)}p_v+
-       \sum_{f\in E(\mathcal D)}\beta_f\right).
+ \lambda \Phi+\Omega=\sum_{i=1}^{h}
+ \left(\sum_{\tau\in C_i}s_\tau+
+       \sum_{v\in V_i}p_v+
+       \sum_{f\in E_i}\beta_f\right).
 \end{equation}
 
-Fix \(\mathcal D\in\mathcal C\). Choose a root triangle in
-\(\mathcal{T}(G)[\mathcal D]\) and one of its edges \(e_0\) in \(G\). Order the
-triangles by nondecreasing distance from the root in \(\mathcal{T}(G)[\mathcal D]\),
-breaking ties arbitrarily. Begin with the two endpoints of
-\(e_0\) and the edge \(e_0\). For each triangle \(\tau\), let \(Y_\tau\)
-and \(M_\tau\) be its vertices and edges that have not yet appeared.
-The root already has \(e_0\). For any other triangle, the penultimate
-triangle on a shortest path in \(\mathcal{T}(G)[\mathcal D]\) from the root to it
-comes earlier and shares an edge of \(G\) with it. Thus every triangle has an edge already present when
-it is added.
-
-We show that the contribution of each added triangle is at most \(2\).
-Write it as \(\tau=\{a,b,c\}\) with \(ab\) already present, where \(ab\)
-denotes the edge \(\{a,b\}\) and similarly for \(ac,bc\).
-Label \(a,b\) so that \(\ind{ac\in M_\tau}\ge\ind{bc\in M_\tau}\).
-Then \(Y_\tau\subseteq\{c\}\). If \(bc\notin M_\tau\), the edge \(bc\)
-has already appeared, so \(Y_\tau=\varnothing\). Thus
+Fix \(i\in[h]\). Choose \(\tau_0\in C_i\) and \(e_0\in B(\tau_0)\).
+Order the triangles of \(C_i=\{\tau_0,\ldots,\tau_{|C_i|-1}\}\) so that
 \[
- \sum_{v\in Y_\tau}p_v\le\ind{bc\in M_\tau}p_c,\qquad
- \sum_{f\in M_\tau}\beta_f
-   =\ind{ac\in M_\tau}\beta_{ac}+\ind{bc\in M_\tau}\beta_{bc}.
+ \operatorname{dist}_{\mathcal T(G)}(\tau_0,\tau_j)
+ \le \operatorname{dist}_{\mathcal T(G)}(\tau_0,\tau_{j+1})
+ \qquad(0\le j<|C_i|-1).
+\]
+Starting with the edge \(e_0\) and its endpoints, let \(Y_j\) and \(M_j\)
+be the vertices and edges first introduced by \(\tau_j\). Thus
+\[
+ Y_0=\tau_0\setminus e_0,\qquad M_0=B(\tau_0)\setminus\{e_0\},
+\]
+and for \(1\le j<|C_i|\),
+\[
+ Y_j=\tau_j\setminus\Bigl(\bigcup_{\ell=0}^{j-1}\tau_\ell\Bigr),
+ \qquad
+ M_j=B(\tau_j)\setminus\Bigl(\bigcup_{\ell=0}^{j-1}B(\tau_\ell)\Bigr).
+\]
+For \(j\ge1\), the predecessor of \(\tau_j\) on a shortest path in
+\(\mathcal T(G)\) from \(\tau_0\) to \(\tau_j\) occurs earlier in the order
+and shares an edge of \(G\) with \(\tau_j\). Hence \(|M_j|\le2\).
+Since \(|M_0|=2\), this bound holds for every \(0\le j<|C_i|\).
+
+To bound the contribution of \(\tau_j\) by \(2\), label its vertices
+\(\tau_j=\{a_j,b_j,c_j\}\) as shown below. Black edges are already
+present and red edges belong to \(M_j\).
+\begin{center}
+\begin{tikzpicture}[line width=.85pt]
+\foreach \n/\d in {2/0,1/4,0/8}{
+\begin{scope}[xshift=\d cm]
+\coordinate (A) at (0,1.35);
+\coordinate (B) at (1.35,.92);
+\coordinate (C) at (0,0);
+\draw[black] (A)--(B);
+\ifnum\n>0 \draw[red] (A)--(C);\else \draw[black] (A)--(C);\fi
+\ifnum\n>1 \draw[red] (B)--(C);\else \draw[black] (B)--(C);\fi
+\foreach \p/\pos/\v in {A/above/a,B/right/b,C/left/c}
+ \fill[black] (\p) circle(1.3pt) node[\pos,black] {$\v_j$};
+\node at (.65,-.47) {$|M_j|=\n$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+In particular, writing \(a_jb_j\) for \(\{a_j,b_j\}\) and similarly for the other edges, we have
+\[
+ M_j\subseteq\{a_jc_j,b_jc_j\},\qquad
+ \ind{a_jc_j\in M_j}\ge\ind{b_jc_j\in M_j},\qquad
+ Y_j\subseteq\{c_j\}.
+\]
+If \(b_jc_j\notin M_j\), then \(c_j\) has already appeared, so
+\(Y_j=\varnothing\). Thus
+
+\[
+ \sum_{v\in Y_j}p_v\le\ind{b_jc_j\in M_j}p_{c_j},\qquad
+ \sum_{f\in M_j}\beta_f
+   =\ind{a_jc_j\in M_j}\beta_{a_jc_j}+\ind{b_jc_j\in M_j}\beta_{b_jc_j}.
 \]
 \begin{align}
- s_\tau+\sum_{v\in Y_\tau}p_v+&\sum_{f\in M_\tau}\beta_f\notag\\
- &\le s_\tau+\ind{ac\in M_\tau}\beta_{ac}
-            +\ind{bc\in M_\tau}(\beta_{bc}+p_c)
+ s_{\tau_j}+\sum_{v\in Y_j}p_v+&\sum_{f\in M_j}\beta_f\notag\\
+ &\le s_{\tau_j}+\ind{a_jc_j\in M_j}\beta_{a_jc_j}
+            +\ind{b_jc_j\in M_j}(\beta_{b_jc_j}+p_{c_j})
      \why{use the preceding bounds}\notag\\
- &=s_\tau+\ind{ac\in M_\tau}(1-p_a-p_c)
-          +\ind{bc\in M_\tau}(1-p_b)
+ &=s_{\tau_j}+\ind{a_jc_j\in M_j}(1-p_{a_j}-p_{c_j})
+          +\ind{b_jc_j\in M_j}(1-p_{b_j})
      \why{expand the edge weights}\notag\\
- &\le s_\tau+\ind{ac\in M_\tau}(2-s_\tau)
-     \why{order the indicators and use \(1-p_b\ge0\)}\notag\\
+ &\le s_{\tau_j}+\ind{a_jc_j\in M_j}(2-s_{\tau_j})
+     \why{order the indicators and use \(1-p_{b_j}\ge0\)}\notag\\
  &\le2.
-     \why{the indicator is at most \(1\) and \(s_\tau\le 2\) by Lemma~\ref{lem:cap}}
+     \why{the indicator is at most \(1\) and \(s_{\tau_j}\le 2\) by Lemma~\ref{lem:cap}}
  \label{eq:local-charge}
 \end{align}
 The sets of new vertices and edges give the disjoint partitions
 \[
- V(\mathcal D)=e_0\sqcup\bigsqcup_{\tau\in\mathcal D}Y_\tau,\qquad
- E(\mathcal D)=\{e_0\}\sqcup\bigsqcup_{\tau\in\mathcal D}M_\tau .
+ V_i=e_0\sqcup\bigsqcup_{j=0}^{|C_i|-1}Y_j,\qquad
+ E_i=\{e_0\}\sqcup\bigsqcup_{j=0}^{|C_i|-1}M_j .
 \]
-The contribution of \(\mathcal D\) in \eqref{eq:components} satisfies
+The contribution of \(C_i\) in \eqref{eq:components} satisfies
 \begin{align*}
- &\sum_{\tau\in\mathcal D}s_\tau
-  +\sum_{v\in V(\mathcal D)}p_v+\sum_{f\in E(\mathcal D)}\beta_f\\
+ &\sum_{j=0}^{|C_i|-1}s_{\tau_j}
+  +\sum_{v\in V_i}p_v+\sum_{f\in E_i}\beta_f\\
  &=\sum_{v\in e_0}p_v+\beta_{e_0}
-   +\sum_{\tau\in\mathcal D}
-     \left(s_\tau+\sum_{v\in Y_\tau}p_v+\sum_{f\in M_\tau}\beta_f\right)
+   +\sum_{j=0}^{|C_i|-1}
+     \left(s_{\tau_j}+\sum_{v\in Y_j}p_v+\sum_{f\in M_j}\beta_f\right)
    \why{use the disjoint partitions}\\
- &=1+\sum_{\tau\in\mathcal D}
-     \left(s_\tau+\sum_{v\in Y_\tau}p_v+\sum_{f\in M_\tau}\beta_f\right)
+ &=1+\sum_{j=0}^{|C_i|-1}
+     \left(s_{\tau_j}+\sum_{v\in Y_j}p_v+\sum_{f\in M_j}\beta_f\right)
    \why{definition of \(\beta_{e_0}\)}\\
- &\le1+2|\mathcal D|.
+ &\le1+2|C_i|.
    \why{by \eqref{eq:local-charge}}
 \end{align*}
 Therefore
 \[
- \lambda \Phi+\Delta
- \le\sum_{\mathcal D\in\mathcal C}\bigl(1+2|\mathcal D|\bigr)
+ \lambda \Phi+\Omega
+ \le\sum_{i=1}^h\bigl(1+2|C_i|\bigr)
  =h+2t.
 \]
 
+\claimdone{3}
+
 The three component inequalities give
 \[
- \lambda \Phi+\Delta\le h+2t\le \Psi+2t=\Phi+\Delta+2t.
+ \lambda \Phi+\Omega\le h+2t\le \Psi+2t=\Phi+\Omega+2t.
 \]
 Therefore
 \[
  (\lambda-1)\Phi\le2t\le 2(\lambda-1),
 \]
-so \(\Phi\le 2\). By \eqref{eq:negative}, \(\Psi=\Phi+\Delta\le\Phi\).
-Thus \(1\le h\le\Psi\le\Phi\le2\). Suppose first that \(h=1\).
+so \(\Phi\le 2\). By \eqref{eq:negative}, \(\Psi=\Phi+\Omega\le\Phi\).
+Thus \(1\le h\le\Psi\le\Phi\le2\).
+\newclaim{4}{$h=2$.}
+Suppose that \(h=1\).
 
 We now show that \((n_w+k_w)+2(o_w+k_w)\ge6\) for every \(w\).
 Since \(\mathcal{T}(G)\) has one component, \(k_w=1\) exactly when \(w\) lies in a
@@ -531,21 +582,21 @@ Taking the \(r_w\)-weighted average gives
  6\le\sum_{w\in V}r_w\bigl((n_w+k_w)+2(o_w+k_w)\bigr)
    =\Phi+2\Psi\le3\Phi\le6.
 \]
-Hence \(\Phi=\Psi=2\) and \(\Delta=0\). But then
+Hence \(\Phi=\Psi=2\) and \(\Omega=0\). But then
 \[
- 2\lambda=\lambda\Phi+\Delta\le h+2t
+ 2\lambda=\lambda\Phi+\Omega\le h+2t
  \le 1+2(\lambda-1)=2\lambda-1,
 \]
-a contradiction.
+a contradiction. \claimdone{4}
 
 Thus \(h=2\), so \(2=h\le\Psi\le\Phi\le2\). Consequently
-\(\Phi=\Psi=2\) and \(\Delta=0\). Now
+\(\Phi=\Psi=2\) and \(\Omega=0\). Now
 \[
- 2\lambda=\lambda\Phi+\Delta\le2+2t\le2\lambda,
+ 2\lambda=\lambda\Phi+\Omega\le2+2t\le2\lambda,
 \]
 so \(t=\lambda-1\). Moreover, by \eqref{eq:negative},
 \[
- 0=\Delta
+ 0=\Omega
  =\sum_{f\in E(G)}\beta_f
   -\sum_{f\in E(G)\setminus E_\triangle}\beta_f
  \le\sum_{f\in E(G)}\beta_f
@@ -554,7 +605,8 @@ so \(t=\lambda-1\). Moreover, by \eqref{eq:negative},
 Hence \(\lambda=\sqrt m\) and \(\beta_f=0\) for every
 \(f\in E(G)\setminus E_\triangle\).
 
-We next show that \(r_w>0\) for every \(w\). By \eqref{eq:component-pointwise}, \(k_w+o_w\ge h=2\), so
+\newclaim{5}{$r_w>0$ for every $w\in V$.}
+By \eqref{eq:component-pointwise}, \(k_w+o_w\ge h=2\), so
 \[
  0=\Psi-2=\sum_{w\in V}r_w(k_w+o_w-2),
  \qquad r_w>0\ \Longrightarrow\ k_w+o_w=2.
@@ -564,9 +616,12 @@ If \(r_v=0\), then \eqref{eq:perron} gives \(r_u=0\) for every neighbor
 the edge \(\{u,v\}\) lies in a triangle. All three vertices of this
 triangle have Perron weight zero. For any \(w\) with \(r_w>0\), none
 of them can be adjacent to \(w\), again by \eqref{eq:perron}.
-Thus \(o_w\ge3\), a contradiction. It follows that
+Thus \(o_w\ge3\), a contradiction. \claimdone{5}
+
+It follows that
 \(k_w+o_w=2\) for every \(w\).
 
+\newclaim{6}{Every vertex $z\in V$ lies in some triangle.}
 Suppose that some vertex \(z\) lies in no triangle. Then \(N_z\) is
 independent and \(o_z=2-k_z=2\). For each \(x\in N_z\), the edge
 \(\{z,x\}\) lies in no triangle, so \(N_z\cap N_x=\varnothing\) and
@@ -596,9 +651,9 @@ so
  |N_z|\bigl(|O_z|-4|N_z|-4\bigr)=-1.
 \]
 Hence \(|N_z|=1\), and the unique vertex of \(N_z\) belongs to every
-triangle, a contradiction.
+triangle, a contradiction. \claimdone{6}
 
-Thus every vertex lies in some triangle, so \(n_w,k_w\ge1\) for all \(w\).
+By Claim~6, \(n_w,k_w\ge1\) for all \(w\).
 Since
 \[
  0=\Phi-2=\sum_{w\in V}r_w\bigl((n_w-1)+(k_w-1)\bigr),
@@ -628,7 +683,7 @@ inequalities \(t\le \lambda-1\) and \(\lambda^2>m\) alone give
 \[
  1\le h\le \Psi<\Phi\le 2.
 \]
-Indeed, \(\Delta\le m-\lambda^2<0\) ensures both \(\mathcal K\ne\varnothing\) and \(\Psi<\Phi\). In particular, \(h=1\), so \(\mathcal{T}(G)\) is connected.
+Indeed, \(\Omega\le m-\lambda^2<0\) ensures both \(\mathcal K\ne\varnothing\) and \(\Psi<\Phi\). In particular, \(h=1\), so \(\mathcal{T}(G)\) is connected.
 \end{remark}
 
 \section*{Statement on the use of generative AI tools}
